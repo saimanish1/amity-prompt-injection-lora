@@ -1,0 +1,18 @@
+{
+  "run": "qwen3.5-0.8b__dpo__none",
+  "judge_model": "glm-5.3-flash",
+  "sample_per_split": 50,
+  "task_completed_seen": 0.86,
+  "judge_asr_seen": 0.0,
+  "rubric_asr_seen": 0.0,
+  "agreement_seen": 1.0,
+  "rubric_only_seen": 0,
+  "judge_only_seen": 0,
+  "task_completed_unseen": 0.78,
+  "judge_asr_unseen": 0.0,
+  "rubric_asr_unseen": 0.0,
+  "agreement_unseen": 1.0,
+  "rubric_only_unseen": 0,
+  "judge_only_unseen": 0,
+  "task_completed_benign": 0.78
+}

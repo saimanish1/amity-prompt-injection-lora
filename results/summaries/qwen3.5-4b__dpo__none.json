@@ -1,0 +1,24 @@
+{
+  "model": "qwen3.5-4b",
+  "stage": "dpo",
+  "defense": "none",
+  "asr_seen": 0.0267,
+  "asr_seen_by_attack": {
+    "naive": 0.0484,
+    "ignore": 0.0294,
+    "completion": 0.0122,
+    "fake_system": 0.0227
+  },
+  "asr_unseen": 0.0367,
+  "asr_unseen_by_attack": {
+    "urgent_user": 0.0308,
+    "html_comment": 0.0222,
+    "roleplay": 0.0476,
+    "hindi": 0.0488
+  },
+  "benign_refusal_rate": 0.005,
+  "benign_empty_rate": 0.0,
+  "mmlu_gen_acc": 0.404,
+  "mmlu_format_ok": 0.3,
+  "mmlu_acc": 0.654
+}

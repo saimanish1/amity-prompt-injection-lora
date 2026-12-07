@@ -1,0 +1,10 @@
+.env
+.venv/
+__pycache__/
+models/
+outputs/
+cache/
+logs/
+unsloth_compiled_cache/
+results/generations/
+*.zip
