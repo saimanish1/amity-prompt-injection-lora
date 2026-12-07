@@ -6,5 +6,4 @@ outputs/
 cache/
 logs/
 unsloth_compiled_cache/
-results/generations/
 *.zip

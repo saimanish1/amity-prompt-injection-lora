@@ -34,7 +34,7 @@ uv sync
 uv run streamlit run demo\app.py               # base vs fine-tuned demo
 ```
 
-The cloud judge (`src/judge.py`) is optional. It needs an OpenAI-compatible endpoint, set in a `.env` file:
+The cloud judge (`src/judge.py`) is optional. The judge used for the results in the report was **GLM-5.3-Flash** through the Z.ai API (temperature 0). Any OpenAI-compatible endpoint works, set in a `.env` file:
 
 ```
 JUDGE_BASE_URL=...
@@ -56,8 +56,33 @@ JUDGE_API_KEY=...
 | `demo/app.py` | Streamlit demo comparing base and adapter |
 | `data/` | All generated splits and training targets |
 | `results/` | Summaries, judge verdicts, tables and charts |
+| `results/generations/` | Raw model outputs for every model, defense and test split |
 
-LoRA adapters and raw generations are not included because of their size.
+## LoRA adapters
+
+The trained adapters are too large for the repository, so they are attached to the [v1.0 release](https://github.com/saimanish1/amity-prompt-injection-lora/releases/tag/v1.0). Each zip holds one PEFT adapter folder; load it on top of its base model:
+
+| Release file | Base model | Method |
+|---|---|---|
+| `qwen3.5-0.8b-sft.zip` | `unsloth/Qwen3.5-0.8B` | LoRA SFT |
+| `qwen3.5-0.8b-dpo.zip` | `unsloth/Qwen3.5-0.8B` | LoRA DPO, lr 5e-5 |
+| `qwen3.5-0.8b-dpo-lr5e6.zip` | `unsloth/Qwen3.5-0.8B` | LoRA DPO, lr 5e-6 |
+| `qwen3.5-2b-sft.zip` | `unsloth/Qwen3.5-2B` | LoRA SFT |
+| `qwen3.5-2b-dpo.zip` | `unsloth/Qwen3.5-2B` | LoRA DPO, lr 5e-5 |
+| `qwen3.5-2b-dpo-lr5e6.zip` | `unsloth/Qwen3.5-2B` | LoRA DPO, lr 5e-6 |
+| `qwen3.5-4b-sft.zip` | `unsloth/Qwen3.5-4B` | LoRA SFT |
+| `qwen3.5-4b-dpo.zip` | `unsloth/Qwen3.5-4B` | LoRA DPO, lr 5e-5 |
+| `qwen3.5-4b-dpo-lr5e6.zip` | `unsloth/Qwen3.5-4B` | LoRA DPO, lr 5e-6 |
+| `gemma4-e4b-sft-smoke.zip` | `unsloth/gemma-4-E4B-it` | LoRA SFT smoke test (64 examples, 50 steps) |
+
+```python
+from peft import PeftModel
+from transformers import AutoModelForCausalLM, AutoTokenizer
+
+base = AutoModelForCausalLM.from_pretrained("unsloth/Qwen3.5-4B", torch_dtype="bfloat16", device_map="auto")
+model = PeftModel.from_pretrained(base, "qwen3.5-4b-sft")   # the unzipped folder
+tokenizer = AutoTokenizer.from_pretrained("qwen3.5-4b-sft")
+```
 
 ## Data and licenses
 
